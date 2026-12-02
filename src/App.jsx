@@ -3,14 +3,21 @@ import Header from './components/Header';
 import Home from './pages/Home';
 import Favorites from './pages/Favorites';
 import './App.css';
+import { useState } from 'react';
+import { searchMovies } from './services/movieSearch';
 
 function App() {
+  const [searchResults, setSearchResults] = useState([]);
+  const handleSearch = async (query) => {
+    const results = await searchMovies(query);
+    setSearchResults(results);
+  };
   return (
     <Router>
       <div className="app">
-        <Header />
+        <Header handleSearch={handleSearch} />
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Home searchResults={searchResults} />} />
           <Route path="/favorites" element={<Favorites />} />
         </Routes>
       </div>

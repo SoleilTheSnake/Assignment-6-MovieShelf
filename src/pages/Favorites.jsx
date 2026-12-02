@@ -1,8 +1,12 @@
 import MovieGrid from '../components/MovieGrid';
+import { useState } from 'react';
+import { isFavorite, toggleFavorite} from '../services/favoriteMovies';
+import { getFavorites } from '../services/favoriteMovies';
 
 function Favorites() {
-  // Placeholder - students will implement localStorage retrieval
-  const favoriteMovies = [];
+  const [favoriteMovies, setFavoriteMovies] = useState(() => getFavorites());
+
+  const refreshFavorites = () => setFavoriteMovies(getFavorites());
 
   return (
     <main className="main-content">
